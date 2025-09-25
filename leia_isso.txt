@@ -1,0 +1,85 @@
+Baixe o ChromeDriver
+Você precisa do chromedriver compatível com a sua versão do Chrome:
+
+Acesse: https://sites.google.com/chromium.org/driver/
+
+Baixe e extraia o executável.
+
+Coloque o caminho do chromedriver.exe em uma pasta conhecida (ou no PATH).
+
+📝 2. HTML de Exemplo: form.html
+Salve esse conteúdo como form.html no mesmo diretório do script Python:
+
+html
+Copiar
+Editar
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário de Teste</title>
+</head>
+<body>
+  <form action="resultado.html" method="get">
+    <label>Nome:</label>
+    <input type="text" name="nome" id="nome">
+
+    <label>Cor favorita:</label>
+    <select name="cor" id="cor">
+      <option value="">Escolha</option>
+      <option value="azul">Azul</option>
+      <option value="verde">Verde</option>
+      <option value="vermelho">Vermelho</option>
+    </select>
+
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+</html>
+🐍 3. Script Python: preencher_formulario.py
+python
+Copiar
+Editar
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import Select
+import time
+import os
+
+# Caminho absoluto do arquivo HTML
+form_path = os.path.abspath("form.html")
+form_url = f"file:///{form_path}"
+
+# Inicializa o ChromeDriver
+driver = webdriver.Chrome()  # Certifique-se que chromedriver está no PATH ou especifique o caminho
+
+# Abre o formulário
+driver.get(form_url)
+
+# Preenche o campo de texto
+campo_nome = driver.find_element(By.ID, "nome")
+campo_nome.send_keys("Fernando")
+
+# Seleciona uma opção no select
+select_cor = Select(driver.find_element(By.ID, "cor"))
+select_cor.select_by_visible_text("Verde")
+
+# Submete o formulário
+driver.find_element(By.TAG_NAME, "button").click()
+
+# Aguarda e imprime o resultado
+time.sleep(2)
+print(driver.page_source)  # Mostra o HTML da página de resultado
+
+driver.quit()
+✅ Resultado
+Ao rodar:
+
+bash
+Copiar
+Editar
+python preencher_formulario.py
+O navegador abrirá (em modo visível), preencherá o formulário e enviará.
+
+---youtube
+https://www.youtube.com/watch?v=71ECrViH_Ng
